@@ -156,6 +156,8 @@ int main(int argc, char* argv[]) {
     if (argc >= 2) input_name = argv[1];
     if (argc >= 3) output_name = argv[2];
 
+    HighPrecisionTimer total_timer;
+
     std::ifstream fin(input_name);
     std::ofstream fout(output_name);
 
@@ -168,6 +170,7 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
+    HighPrecisionTimer input_timer;
     u64 mod;
     size_t n, m;
 
@@ -185,21 +188,29 @@ int main(int argc, char* argv[]) {
         fin >> x;
         B[i] = normalize(x, mod);
     }
+    double input_time = input_timer.elapsed_ms();
 
     const u64 primitive_root = 3;
-    HighPrecisionTimer timer; // Uncomment if you want to measure elapsed time.
-
+    HighPrecisionTimer execute_timer;
     std::vector<u64> C = multiply_poly(A, B, mod, primitive_root);
-    std::cout << "Elapsed(ms): " << timer.elapsed_ms() << '\n';
-    
+    double execute_time = execute_timer.elapsed_ms();
+
+    HighPrecisionTimer output_timer;
     fout << C.size() << '\n';
     for (size_t i = 0; i < C.size(); ++i) {
         if (i) fout << ' ';
         fout << C[i];
     }
     fout << '\n';
+    fout.flush();
+    double output_time = output_timer.elapsed_ms();
 
-    
+    double total_time = total_timer.elapsed_ms();
+
+    std::cout << "Input Time(ms):          " << input_time << '\n';
+    std::cout << "Execution Time(ms):      " << execute_time << '\n';
+    std::cout << "Output Time(ms):         " << output_time << '\n';
+    std::cout << "Total Time(ms):          " << total_time << '\n';
 
     return 0;
 }

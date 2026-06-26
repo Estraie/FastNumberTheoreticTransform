@@ -1,4 +1,4 @@
-def generate_ntt_test_case(filename="input1e4.txt", n=10000, modulus=998244353):
+def generate_ntt_test_case(filename="input1e7.txt", n=10000000, modulus=998244353):
     """
     生成一个大规模多项式乘积样例：
     两个长度为 n 的全 1 序列。
